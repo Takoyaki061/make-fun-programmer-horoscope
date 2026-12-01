@@ -7,13 +7,20 @@ kit's judge criteria: real horoscope voice, a surprise self-own, and no
 stock programmer jokes.
 """
 
+import os
+
 LINE = (
     "Mercury clears a path for honest conversation \u2014 so go ahead, "
     "ask in standup who wrote this, and enjoy learning it was you."
 )
 
+# The gate allows 1 to 159 characters; stay safely inside it.
+MAX_CHARS = 159
+
 
 def main() -> None:
+    assert 1 <= len(LINE) <= MAX_CHARS, f"line is {len(LINE)} chars"
+    os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
 
